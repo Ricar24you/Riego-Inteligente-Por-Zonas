@@ -17,3 +17,12 @@
 %
 % TODO (tuyo): escribe aqui calendario_valido/1.
 % -------------------------------------------------------------
+calendario_valido(Calendario) :-
+    forall(zona(Z, _), memberchk(turno(Z, _), Calendario)),
+    forall(member(T, Calendario), en_ventana(T)).
+
+en_ventana(turno(Z, Inicio)) :-
+    requiere(Z, Dosis),
+    ventana(Min, Max),
+    Inicio >= Min,
+    Inicio + Dosis =< Max.
