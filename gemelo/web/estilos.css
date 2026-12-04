@@ -1,0 +1,91 @@
+/* Colores tomados del diseno de Google Stitch */
+:root {
+  --primario: #0F5238; --primario-c: #2D6A4F; --secundario-c: #CFE9D8;
+  --fondo: #F8FAF6; --superficie: #FFFFFF; --sup-baja: #F2F4F0; --sup: #ECEEEA;
+  --texto: #191C1A; --texto-2: #404943; --borde: #BFC9C1;
+  --error: #BA1A1A; --error-c: #FFDAD6; --aviso: #8A5300; --aviso-c: #FFE8C2;
+  --exito: #146C43; --exito-c: #D1E7DD; --gris: #707973;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+       background: var(--fondo); color: var(--texto); }
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+         flex-wrap: wrap; padding: 14px 20px; background: var(--primario); color: #fff; }
+.barra h1 { margin: 0; font-size: 1.35rem; }
+.sub { margin: 2px 0 0; opacity: .85; font-size: .85rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 14px; }
+.descripcion { font-weight: 600; color: var(--primario); }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px;
+           padding: 14px 16px; margin-bottom: 14px; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; } h3 { font-size: .95rem; margin: 14px 0 6px; }
+.ayuda { color: var(--texto-2); font-size: .85rem; margin: 4px 0 10px; }
+.oculto { display: none !important; }
+.campo { display: flex; flex-direction: column; font-size: .8rem; gap: 4px; }
+select, input { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--borde); }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--borde);
+         background: var(--sup-baja); padding: 6px 10px; }
+button.primario { background: var(--primario); color: #fff; border-color: var(--primario); }
+.controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.control { display: flex; flex-direction: column; gap: 6px; }
+.stepper { display: flex; align-items: center; gap: 10px; }
+.stepper strong { min-width: 56px; text-align: center; font-size: 1.2rem; }
+.stepper button { width: 40px; height: 40px; font-size: 1.2rem; }
+small { color: var(--texto-2); }
+.encabezado { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pager { display: flex; align-items: center; gap: 8px; }
+.pager button { width: 36px; height: 36px; }
+.alerta { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px;
+          background: var(--error-c); color: #93000A; font-weight: 600; }
+
+/* Linea de tiempo */
+.horas, .linea { position: relative; margin-left: 92px; }
+.horas { height: 18px; font-size: .7rem; color: var(--texto-2); }
+.horas span { position: absolute; transform: translateX(-50%); }
+.fila-linea { display: flex; align-items: center; height: 40px; border-top: 1px solid var(--sup); }
+.etiqueta { width: 92px; flex: none; font-size: .8rem; }
+.etiqueta b { display: block; }
+.carril { position: relative; flex: 1; height: 30px; background: var(--sup-baja); border-radius: 6px; }
+.turno { position: absolute; top: 2px; bottom: 2px; border-radius: 6px; color: #fff;
+         font-size: .72rem; display: flex; align-items: center; justify-content: space-between;
+         padding: 0 2px; overflow: hidden; white-space: nowrap; background: var(--primario-c); }
+.turno button { background: transparent; border: none; color: #fff; padding: 0 4px; font-size: 1rem; }
+.turno.recortada { background: var(--aviso); }
+.turno.atorada, .turno.fuga { background: var(--error);
+  background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,.2) 6px 12px); }
+.turno.supuesta_abierta, .turno.abierta { background: var(--gris);
+  background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,.25) 6px 12px); }
+.turno.movido { outline: 3px solid #000; }
+.ahora { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--error); }
+
+.ocupacion { display: flex; gap: 2px; margin-left: 92px; }
+.celda { flex: 1; min-width: 6px; height: 26px; border-radius: 3px; background: var(--sup); }
+.celda.n1 { background: var(--secundario-c); } .celda.n2 { background: #8FC1A5; }
+.celda.lleno { background: var(--primario-c); } .celda.exceso { background: var(--error); }
+
+.validacion { margin-top: 12px; padding: 10px; border-radius: 10px; background: var(--sup-baja); }
+.cond { display: flex; gap: 8px; align-items: baseline; font-size: .88rem; margin: 3px 0; }
+.chip { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.chip.se_cumple, .chip.si, .chip.completo, .chip.cerrada, .chip.abrir_ahora { background: var(--exito-c); color: var(--exito); }
+.chip.no_se_cumple, .chip.atorada, .chip.no_rego, .chip.sin_riego, .chip.revisar_valvula { background: var(--error-c); color: var(--error); }
+.chip.no_se_sabe { background: var(--sup); color: var(--texto-2); border: 1px dashed var(--gris); }
+.chip.no, .chip.parcial, .chip.recortar, .chip.esperar, .chip.abierta, .chip.suspender { background: var(--aviso-c); color: var(--aviso); }
+
+.expl { border-left: 4px solid var(--primario-c); padding: 4px 10px; margin: 8px 0; }
+.expl.falla { border-color: var(--aviso); } .expl.programa { border-color: var(--error); }
+.expl p { margin: 2px 0; font-size: .88rem; }
+
+.zonas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.zona { border: 1px solid var(--borde); border-radius: 12px; padding: 10px; background: var(--fondo); }
+.zona h4 { margin: 0 0 4px; display: flex; justify-content: space-between; }
+.zona .dato { font-size: .82rem; margin: 4px 0; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.zona .edit { display: flex; gap: 6px; margin: 6px 0; }
+.zona .edit input { width: 70px; } .zona .edit select { flex: 1; }
+.zona ul { margin: 4px 0; padding-left: 18px; font-size: .78rem; color: var(--texto-2); }
+.fila { display: flex; gap: 10px; align-items: flex-end; }
+#grafica { max-width: 100%; margin-top: 10px; border-radius: 8px; }
+
+@media (max-width: 640px) {
+  .horas, .ocupacion { margin-left: 56px; }
+  .etiqueta { width: 56px; }
+  .turno { font-size: .65rem; }
+}

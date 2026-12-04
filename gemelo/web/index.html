@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riego inteligente por zonas - gemelo digital</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div>
+    <h1>Riego por zonas</h1>
+    <p class="sub">Gemelo digital en Prolog. Esta pantalla solo pregunta y muestra.</p>
+  </div>
+  <label class="campo">Noche
+    <select id="escenario"></select>
+  </label>
+</header>
+
+<main>
+  <p id="descripcion" class="descripcion"></p>
+  <div id="alerta" class="alerta oculto"></div>
+
+  <!-- Controles: cambian hechos; Prolog valida y recalcula -->
+  <section class="tarjeta controles">
+    <div class="control">
+      <span>Bomba (zonas a la vez)</span>
+      <div class="stepper">
+        <button id="bomba-menos" aria-label="Menos">-</button>
+        <strong id="bomba"></strong>
+        <button id="bomba-mas" aria-label="Mas">+</button>
+      </div>
+      <small id="capacidad"></small>
+    </div>
+    <div class="control">
+      <span>ETo de hoy (mm/dia)</span>
+      <div class="stepper">
+        <button id="eto-menos">-</button>
+        <strong id="eto"></strong>
+        <button id="eto-mas">+</button>
+      </div>
+      <small id="eto-ref"></small>
+    </div>
+    <div class="control">
+      <span>Fin de la ventana</span>
+      <div class="stepper">
+        <button id="fin-menos">-</button>
+        <strong id="fin"></strong>
+        <button id="fin-mas">+</button>
+      </div>
+      <small id="ahora"></small>
+    </div>
+  </section>
+
+  <!-- Calendario -->
+  <section class="tarjeta">
+    <div class="encabezado">
+      <h2 id="titulo-plan">Calendario</h2>
+      <div class="pager">
+        <button id="anterior" aria-label="Calendario anterior">&lsaquo;</button>
+        <span id="pager"></span>
+        <button id="siguiente" aria-label="Calendario siguiente">&rsaquo;</button>
+      </div>
+    </div>
+    <p class="ayuda">Usa &lsaquo; &rsaquo; en un turno para moverlo 15 min y pregunta al gemelo si sigue siendo valido.</p>
+    <div id="horas" class="horas"></div>
+    <div id="lineas"></div>
+    <h3>Ocupacion de la bomba</h3>
+    <div id="ocupacion" class="ocupacion"></div>
+    <div id="validacion" class="validacion oculto"></div>
+  </section>
+
+  <!-- Decision y explicacion -->
+  <section class="tarjeta">
+    <h2>Decision y explicacion</h2>
+    <div id="explicacion"></div>
+  </section>
+
+  <!-- Zonas -->
+  <section class="tarjeta">
+    <h2>Zonas</h2>
+    <div id="zonas" class="zonas"></div>
+  </section>
+
+  <!-- Hipotesis -->
+  <section class="tarjeta">
+    <h2>Que pasaria si...</h2>
+    <div class="fila">
+      <label class="campo">ETo
+        <input id="hip-eto" type="number" min="1" max="15" step="0.5" value="10">
+      </label>
+      <button id="hip-btn" class="primario">Preguntar</button>
+    </div>
+    <p id="hip-res" class="ayuda"></p>
+  </section>
+
+  <!-- Grafica con Python (Janus) -->
+  <section class="tarjeta">
+    <h2>Grafica (Python con Janus)</h2>
+    <button id="graf-btn" class="primario">Dibujar</button>
+    <p id="graf-msg" class="ayuda"></p>
+    <img id="grafica" alt="Calendario dibujado por Python" class="oculto">
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
